@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react';
-import { ArrowUpRight, Cpu, Layers, Table2, TerminalSquare } from 'lucide-react';
+import { ArrowUpRight, Cpu, GitBranch, Layers, Lock, Table2, TerminalSquare } from 'lucide-react';
 import { PROJECTS } from '../data/projects';
 import { UI_COPY } from '../data/profile';
 import type { Locale, ProjectCategory, ProjectItem } from '../types/portfolio';
@@ -217,6 +217,23 @@ export function FleetSlice({ locale, onSelectProject }: FleetSliceProps) {
                               <ArrowUpRight className="h-3.5 w-3.5" />
                             </a>
                           )}
+
+                          {project.repoUrl ? (
+                            <a
+                              href={project.repoUrl}
+                              target="_blank"
+                              rel="noreferrer"
+                              className="flex items-center justify-center gap-1.5 border border-[#1B2D22] bg-[#050706] px-3.5 py-3 font-mono text-[11px] font-semibold tracking-widest text-[#ECF5EE] transition-colors hover:border-[#00FF87] hover:text-[#00FF87]"
+                            >
+                              <GitBranch className="h-3.5 w-3.5" />
+                              <span>{copy.repo}</span>
+                            </a>
+                          ) : project.repoPrivate ? (
+                            <span className="flex items-center justify-center gap-1.5 border border-[#1B2D22] bg-[#050706]/60 px-3 py-3 font-mono text-[10px] tracking-widest text-[#7C9786]">
+                              <Lock className="h-3 w-3" />
+                              <span>{copy.privateRepo}</span>
+                            </span>
+                          ) : null}
                         </div>
                       </div>
                     </div>
@@ -276,6 +293,17 @@ export function FleetSlice({ locale, onSelectProject }: FleetSliceProps) {
                         >
                           {copy.inspect}
                         </button>
+                        {project.repoUrl && (
+                          <a
+                            href={project.repoUrl}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="inline-flex items-center gap-1 border border-[#1B2D22] bg-[#050706] px-2.5 py-1.5 text-[11px] text-[#ECF5EE] transition-colors hover:border-[#00FF87] hover:text-[#00FF87]"
+                          >
+                            <GitBranch className="h-3 w-3" />
+                            <span>{copy.repo}</span>
+                          </a>
+                        )}
                         {project.liveUrl && (
                           <a
                             href={project.liveUrl}

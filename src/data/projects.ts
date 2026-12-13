@@ -38,7 +38,7 @@ export const PROJECTS: ProjectItem[] = [
       { label: { en: 'Folds Won', es: 'Folds Ganados' }, value: '5 / 5 lots' },
     ],
     stack: ['PyTorch', 'ConvNeXt', 'YOLOv8-Nano', 'Knowledge Distillation', 'Raspberry Pi', 'OpenCV', 'Label Studio'],
-    repoUrl: 'https://github.com/gabrielWYP',
+    repoUrl: 'https://github.com/gabrielWYP/Edge_Mango',
     highlightColor: 'acid',
   },
   {
@@ -80,6 +80,7 @@ export const PROJECTS: ProjectItem[] = [
     stack: ['Python 3.12', 'FastAPI', 'Multi-Agent', 'Docker', 'Nginx', 'K3S', 'Traefik'],
     liveUrl: 'https://reto-movistar.gabrielysidro.me',
     liveHost: 'reto-movistar.gabrielysidro.me',
+    repoUrl: 'https://github.com/gabrielWYP/reto-movistar',
     highlightColor: 'phosphor',
   },
   {
@@ -121,6 +122,7 @@ export const PROJECTS: ProjectItem[] = [
     stack: ['Python 3.12', 'MLflow', 'MinIO', 'PostgreSQL', 'Prometheus', 'NumPy/Pandas', 'Docker', 'K3S'],
     liveUrl: 'https://bot-trading.gabrielysidro.me',
     liveHost: 'bot-trading.gabrielysidro.me',
+    repoUrl: 'https://github.com/gabrielWYP/MarketPulse',
     highlightColor: 'acid',
   },
   {
@@ -162,6 +164,7 @@ export const PROJECTS: ProjectItem[] = [
     stack: ['TypeScript', 'Node.js', 'OCI Queue', 'Oracle 23ai', 'Groq Whisper', 'Gemini Vision', 'Llama 3.1', 'K3S'],
     liveUrl: 'https://business-bot.gabrielysidro.me',
     liveHost: 'business-bot.gabrielysidro.me',
+    repoPrivate: true,
     highlightColor: 'phosphor',
   },
   {
@@ -286,6 +289,7 @@ export const PROJECTS: ProjectItem[] = [
     stack: ['Kubernetes (K3S)', 'Traefik', 'Kustomize', 'Prometheus', 'Loki', 'Grafana', 'OCI', 'GitHub Actions'],
     liveUrl: 'https://vocational-test.gabrielysidro.me',
     liveHost: '*.gabrielysidro.me',
+    repoUrl: 'https://github.com/gabrielWYP/K3S_Infra',
     highlightColor: 'acid',
   },
 ];

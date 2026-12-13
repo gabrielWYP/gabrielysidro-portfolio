@@ -5,6 +5,12 @@ on:
     branches:
       - main
   workflow_dispatch:
+    inputs:
+      deploy:
+        description: Trigger K3S deploy workflow (requires active self-hosted runner)
+        required: false
+        default: false
+        type: boolean
 
 permissions:
   contents: read
@@ -67,6 +73,7 @@ jobs:
 
   deploy:
     name: Deploy to K3S
+    if: github.event_name == 'workflow_dispatch' && inputs.deploy
     needs: build-and-push
     uses: gabrielwyp/K3S_Infra/.github/workflows/deploy-portfolio.yml@main
     with:

@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import { ArrowUpRight, GitBranch, Layers, X } from 'lucide-react';
+import { ArrowUpRight, GitBranch, Layers, Lock, X } from 'lucide-react';
 import { UI_COPY } from '../data/profile';
 import type { Locale, ProjectItem } from '../types/portfolio';
 
@@ -170,7 +170,7 @@ export function BlueprintDrawer({ project, locale, onClose }: BlueprintDrawerPro
               <ArrowUpRight className="h-4 w-4" />
             </a>
           )}
-          {project.repoUrl && (
+          {project.repoUrl ? (
             <a
               href={project.repoUrl}
               target="_blank"
@@ -180,7 +180,12 @@ export function BlueprintDrawer({ project, locale, onClose }: BlueprintDrawerPro
               <GitBranch className="h-4 w-4" />
               <span>{copy.openRepo}</span>
             </a>
-          )}
+          ) : project.repoPrivate ? (
+            <span className="flex flex-1 items-center justify-center gap-2 border border-[#1B2D22] bg-[#0A100C]/60 px-5 py-3 font-mono text-xs tracking-widest text-[#7C9786]">
+              <Lock className="h-3.5 w-3.5" />
+              <span>{UI_COPY[locale].fleet.privateRepo}</span>
+            </span>
+          ) : null}
         </div>
       </div>
     </div>

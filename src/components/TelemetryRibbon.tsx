@@ -1,4 +1,4 @@
-import { Check, Copy, Radio } from 'lucide-react';
+import { Check, Copy, Download, Radio } from 'lucide-react';
 import { PROFILE, UI_COPY } from '../data/profile';
 import type { Locale } from '../types/portfolio';
 
@@ -35,10 +35,11 @@ export function TelemetryRibbon({
           onClick={() => onJumpTo('signal')}
           className="group flex items-center gap-2.5 text-left font-mono text-xs tracking-wider text-[#ECF5EE] transition-colors hover:text-[#B8FF2C]"
         >
-          <span className="relative flex h-2.5 w-2.5">
-            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#B8FF2C] opacity-75" />
-            <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-[#B8FF2C]" />
-          </span>
+          <img
+            src="/favicon.svg"
+            alt="GY emblem"
+            className="h-6 w-6 shrink-0"
+          />
           <span className="font-semibold">GABRIEL.YSIDRO</span>
           <span className="hidden text-[#7C9786] xl:inline">
             // {copy.ribbon.fleetTag}
@@ -92,6 +93,15 @@ export function TelemetryRibbon({
               </button>
             ))}
           </div>
+
+          <a
+            href={PROFILE.cvUrl}
+            download={PROFILE.cvFilename}
+            className="hidden items-center gap-1.5 border border-[#00FF87]/60 bg-[#00FF87]/10 px-2.5 py-1.5 font-mono text-[11px] font-bold tracking-wider text-[#00FF87] transition-colors hover:bg-[#00FF87] hover:text-[#050706] sm:flex"
+          >
+            <Download className="h-3.5 w-3.5" />
+            <span>{copy.ribbon.downloadCv}</span>
+          </a>
 
           <button
             type="button"

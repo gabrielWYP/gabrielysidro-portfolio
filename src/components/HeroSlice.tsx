@@ -1,4 +1,4 @@
-import { ArrowDownRight, ArrowUpRight, Terminal } from 'lucide-react';
+import { ArrowDownRight, ArrowUpRight, Download, Terminal } from 'lucide-react';
 import { PROFILE, UI_COPY } from '../data/profile';
 import type { Locale } from '../types/portfolio';
 import { SignalCanvas } from './SignalCanvas';
@@ -68,6 +68,15 @@ export function HeroSlice({ locale, onJumpTo }: HeroSliceProps) {
               <span>{copy.exploreFleet}</span>
               <ArrowDownRight className="h-4 w-4 transition-transform group-hover:translate-x-1 group-hover:translate-y-1" />
             </button>
+
+            <a
+              href={PROFILE.cvUrl}
+              download={PROFILE.cvFilename}
+              className="slice-cut-notch-sm group flex w-full items-center justify-between gap-4 border border-[#00FF87]/70 bg-[#00FF87]/10 px-6 py-3.5 font-mono text-xs font-bold tracking-widest text-[#00FF87] transition-colors hover:bg-[#00FF87] hover:text-[#050706] sm:w-auto sm:min-w-[270px]"
+            >
+              <span>{copy.downloadCv}</span>
+              <Download className="h-4 w-4 transition-transform group-hover:translate-y-0.5" />
+            </a>
 
             <div className="flex w-full gap-2 sm:w-auto sm:min-w-[270px]">
               <a

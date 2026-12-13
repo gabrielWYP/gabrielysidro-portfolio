@@ -29,6 +29,7 @@ export interface ProjectItem {
   liveUrl?: string;
   liveHost?: string;
   repoUrl?: string;
+  repoPrivate?: boolean;
   highlightColor: 'acid' | 'phosphor';
 }
 

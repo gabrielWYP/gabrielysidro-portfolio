@@ -1,4 +1,4 @@
-import { ArrowUpRight, Check, Copy, Globe2, Mail } from 'lucide-react';
+import { ArrowUpRight, Check, Copy, Download, Globe2, Mail } from 'lucide-react';
 import { PROFILE, UI_COPY } from '../data/profile';
 import type { Locale } from '../types/portfolio';
 
@@ -45,6 +45,15 @@ export function HandshakeSlice({ locale, emailCopied, onCopyEmail }: HandshakeSl
               <span>{emailCopied ? copy.emailCopied : copy.copyEmail}</span>
               {emailCopied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
             </button>
+
+            <a
+              href={PROFILE.cvUrl}
+              download={PROFILE.cvFilename}
+              className="slice-cut-notch-sm flex w-full items-center justify-between gap-3 border border-[#00FF87]/70 bg-[#00FF87]/10 px-6 py-3.5 font-mono text-xs font-bold tracking-widest text-[#00FF87] transition-colors hover:bg-[#00FF87] hover:text-[#050706]"
+            >
+              <span>{copy.downloadCv}</span>
+              <Download className="h-4 w-4" />
+            </a>
 
             <a
               href={`mailto:${PROFILE.email}`}

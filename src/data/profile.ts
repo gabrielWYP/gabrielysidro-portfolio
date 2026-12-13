@@ -7,6 +7,8 @@ export const PROFILE = {
   handle: 'gawayspa',
   githubHandle: 'gabrielWYP',
   domain: 'gabrielysidro.me',
+  cvUrl: '/Gabriel_Ysidro_CV.pdf',
+  cvFilename: 'Gabriel_Ysidro_CV.pdf',
   location: 'LIMA, PE // UTC-5',
   email: 'gawayspa@gmail.com',
   linkedinUrl: 'https://www.linkedin.com/in/gawayspa/',
@@ -70,12 +72,14 @@ export const UI_COPY: Record<
     hero: {
       statusOnline: string;
       exploreFleet: string;
+      downloadCv: string;
       contactCta: string;
       scrollHint: string;
       telemetryTag: string;
     };
     ribbon: {
       fleetTag: string;
+      downloadCv: string;
       copyEmail: string;
       copied: string;
     };
@@ -88,6 +92,7 @@ export const UI_COPY: Record<
       inspect: string;
       liveNode: string;
       repo: string;
+      privateRepo: string;
       categories: { id: string; label: string }[];
       tableHeaders: {
         code: string;
@@ -134,6 +139,7 @@ export const UI_COPY: Record<
       subtitle: string;
       copyEmail: string;
       emailCopied: string;
+      downloadCv: string;
       availability: string;
       footerNode: string;
     };
@@ -150,12 +156,14 @@ export const UI_COPY: Record<
     hero: {
       statusOnline: 'CLUSTER *.GABRIELYSIDRO.ME // ONLINE',
       exploreFleet: 'INSPECT LIVE FLEET',
+      downloadCv: 'DOWNLOAD CV [PDF]',
       contactCta: 'START A CONVERSATION',
       scrollHint: 'SCROLL TO LOCK TELEMETRY ROW',
       telemetryTag: 'SYSTEM NODE // 01',
     },
     ribbon: {
       fleetTag: 'K3S FLEET ACTIVE',
+      downloadCv: 'CV',
       copyEmail: 'COPY EMAIL',
       copied: 'COPIED',
     },
@@ -168,7 +176,8 @@ export const UI_COPY: Record<
       viewTable: 'TERMINAL TABLE',
       inspect: 'INSPECT BLUEPRINT',
       liveNode: 'OPEN LIVE',
-      repo: 'SOURCE',
+      repo: 'REPO',
+      privateRepo: 'PRIVATE REPO',
       categories: [
         { id: 'all', label: 'ALL' },
         { id: 'ml-vision', label: 'ML & VISION' },
@@ -229,6 +238,7 @@ export const UI_COPY: Record<
         'Open to high-impact Machine Learning Engineering, Data Engineering, and AI Systems consulting opportunities worldwide.',
       copyEmail: 'COPY gawayspa@gmail.com',
       emailCopied: 'EMAIL COPIED TO CLIPBOARD',
+      downloadCv: 'DOWNLOAD CV (PDF)',
       availability: 'AVAILABLE FOR ROLES & CONSULTING',
       footerNode: 'NODE: GABRIELYSIDRO.ME // CONTAINERIZED ON K3S + TRAEFIK',
     },
@@ -244,12 +254,14 @@ export const UI_COPY: Record<
     hero: {
       statusOnline: 'CLÚSTER *.GABRIELYSIDRO.ME // ACTIVO',
       exploreFleet: 'EXPLORAR FLOTA VIVA',
+      downloadCv: 'DESCARGAR CV [PDF]',
       contactCta: 'INICIAR CONVERSACIÓN',
       scrollHint: 'SCROLLEA PARA FIJAR LA BARRA DE TELEMETRÍA',
       telemetryTag: 'NODO CENTRAL // 01',
     },
     ribbon: {
       fleetTag: 'FLOTA K3S ACTIVA',
+      downloadCv: 'CV',
       copyEmail: 'COPIAR EMAIL',
       copied: 'COPIADO',
     },
@@ -262,7 +274,8 @@ export const UI_COPY: Record<
       viewTable: 'TABLA TERMINAL',
       inspect: 'VER ARQUITECTURA',
       liveNode: 'ABRIR WEB',
-      repo: 'CÓDIGO',
+      repo: 'REPO',
+      privateRepo: 'REPO PRIVADO',
       categories: [
         { id: 'all', label: 'TODOS' },
         { id: 'ml-vision', label: 'ML & VISIÓN' },
@@ -323,6 +336,7 @@ export const UI_COPY: Record<
         'Disponible para roles de Machine Learning Engineering, Data Engineering y consultoría en sistemas de IA y datos en la nube.',
       copyEmail: 'COPIAR gawayspa@gmail.com',
       emailCopied: 'CORREO COPIADO AL PORTAPAPELES',
+      downloadCv: 'DESCARGAR CV (PDF)',
       availability: 'DISPONIBLE PARA ROLES Y CONSULTORÍA',
       footerNode: 'NODO: GABRIELYSIDRO.ME // CONTENERIZADO EN K3S + TRAEFIK',
     },

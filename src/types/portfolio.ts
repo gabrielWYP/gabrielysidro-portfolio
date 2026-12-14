@@ -1,3 +1,7 @@
+export const SECTION_IDS = ['overview', 'experience', 'projects', 'credentials', 'contact'] as const;
+
+export type SectionId = (typeof SECTION_IDS)[number];
+
 export type Locale = 'en' | 'es';
 
 export interface LocalizedText {
@@ -63,5 +67,5 @@ export interface SkillNode {
   id: string;
   name: string;
   layer: 'data-cloud' | 'ml-llmops' | 'agents-backend' | 'k8s-iac';
-  proofRefs: string[]; // IDs matching ProjectItem.id or ExperienceItem.id
+  proofRefs: string[];
 }

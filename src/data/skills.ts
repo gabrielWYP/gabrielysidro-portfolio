@@ -1,22 +1,23 @@
-import type { SkillNode } from '../types/portfolio';
+import type { SectionId, SkillNode } from '../types/portfolio';
 
-export const PROOF_LABELS: Record<string, { label: string; kind: 'ROLE' | 'SYSTEM'; anchor: string }> = {
-  'evol-interbank': { label: 'EVOL · Interbank SBS', kind: 'ROLE', anchor: '#track' },
-  'belcorp-mle': { label: 'Belcorp · ML Engineer', kind: 'ROLE', anchor: '#track' },
-  'belcorp-intern': { label: 'Belcorp · Colorimeter Forecast', kind: 'ROLE', anchor: '#track' },
-  'interbank-intern': { label: 'Interbank · Campaign ML', kind: 'ROLE', anchor: '#track' },
-  'outlier-reviewer': { label: 'Outlier · AI Reviewer', kind: 'ROLE', anchor: '#track' },
-  'mango-edge-vision': { label: 'Multispectral Mango Vision', kind: 'SYSTEM', anchor: '#fleet' },
-  'sonia-movistar': { label: 'SON-IA / COBI Agents', kind: 'SYSTEM', anchor: '#fleet' },
-  'marketpulse-quant': { label: 'MarketPulse & Quant Bot', kind: 'SYSTEM', anchor: '#fleet' },
-  'whatsapp-business-bot': { label: 'WhatsApp Business Bot', kind: 'SYSTEM', anchor: '#fleet' },
-  'sentiment-elections-peru': { label: 'Termómetro Político 2026', kind: 'SYSTEM', anchor: '#fleet' },
-  'oracle-ai-apps': { label: 'Asistente Proveedor & Ikigais', kind: 'SYSTEM', anchor: '#fleet' },
-  'k3s-cloud-platform': { label: 'K3S Self-Hosted Cloud', kind: 'SYSTEM', anchor: '#fleet' },
+type ProofAnchor = Extract<SectionId, 'experience' | 'projects'>;
+
+export const PROOF_LABELS: Record<string, { label: string; kind: 'ROLE' | 'SYSTEM'; anchor: ProofAnchor }> = {
+  'evol-interbank': { label: 'EVOL · Interbank SBS', kind: 'ROLE', anchor: 'experience' },
+  'belcorp-mle': { label: 'Belcorp · ML Engineer', kind: 'ROLE', anchor: 'experience' },
+  'belcorp-intern': { label: 'Belcorp · Colorimeter Forecast', kind: 'ROLE', anchor: 'experience' },
+  'interbank-intern': { label: 'Interbank · Campaign ML', kind: 'ROLE', anchor: 'experience' },
+  'outlier-reviewer': { label: 'Outlier · AI Reviewer', kind: 'ROLE', anchor: 'experience' },
+  'mango-edge-vision': { label: 'Multispectral Mango Vision', kind: 'SYSTEM', anchor: 'projects' },
+  'sonia-movistar': { label: 'SON-IA / COBI Agents', kind: 'SYSTEM', anchor: 'projects' },
+  'marketpulse-quant': { label: 'MarketPulse & Quant Bot', kind: 'SYSTEM', anchor: 'projects' },
+  'whatsapp-business-bot': { label: 'WhatsApp Business Bot', kind: 'SYSTEM', anchor: 'projects' },
+  'sentiment-elections-peru': { label: 'Termómetro Político 2026', kind: 'SYSTEM', anchor: 'projects' },
+  'oracle-ai-apps': { label: 'Asistente Proveedor & Ikigais', kind: 'SYSTEM', anchor: 'projects' },
+  'k3s-cloud-platform': { label: 'K3S Self-Hosted Cloud', kind: 'SYSTEM', anchor: 'projects' },
 };
 
 export const SKILL_NODES: SkillNode[] = [
-  // DATA & CLOUD PIPELINES
   {
     id: 'pyspark',
     name: 'PySpark',
@@ -65,8 +66,6 @@ export const SKILL_NODES: SkillNode[] = [
     layer: 'data-cloud',
     proofRefs: ['evol-interbank', 'interbank-intern', 'oracle-ai-apps'],
   },
-
-  // ML, VISION & LLMOPS
   {
     id: 'pytorch',
     name: 'PyTorch',
@@ -109,8 +108,6 @@ export const SKILL_NODES: SkillNode[] = [
     layer: 'ml-llmops',
     proofRefs: ['mango-edge-vision'],
   },
-
-  // AGENTS & BACKEND SYSTEMS
   {
     id: 'python-fastapi',
     name: 'Python & FastAPI',
@@ -141,8 +138,6 @@ export const SKILL_NODES: SkillNode[] = [
     layer: 'agents-backend',
     proofRefs: ['whatsapp-business-bot', 'oracle-ai-apps', 'sentiment-elections-peru'],
   },
-
-  // KUBERNETES, IAC & OBSERVABILITY
   {
     id: 'kubernetes-eks-k3s',
     name: 'Kubernetes (EKS & K3S)',

@@ -3,7 +3,6 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Lenis from 'lenis';
 import { BlueprintDrawer } from './components/BlueprintDrawer';
-import { CustomCursor } from './components/CustomCursor';
 import { FleetSlice } from './components/FleetSlice';
 import { HandshakeSlice } from './components/HandshakeSlice';
 import { HeroSlice } from './components/HeroSlice';
@@ -11,15 +10,13 @@ import { MatrixSlice } from './components/MatrixSlice';
 import { TelemetryRibbon } from './components/TelemetryRibbon';
 import { TrackSlice } from './components/TrackSlice';
 import { PROFILE } from './data/profile';
-import type { Locale, ProjectItem } from './types/portfolio';
+import { SECTION_IDS, type Locale, type ProjectItem, type SectionId } from './types/portfolio';
 
 gsap.registerPlugin(ScrollTrigger);
 
-const SLICE_IDS = ['signal', 'fleet', 'track', 'matrix', 'handshake'] as const;
-
 export function App() {
   const [locale, setLocale] = useState<Locale>('en');
-  const [activeSlice, setActiveSlice] = useState<string>('signal');
+  const [activeSlice, setActiveSlice] = useState<SectionId>('overview');
   const [scrollProgress, setScrollProgress] = useState<number>(0);
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
   const [emailCopied, setEmailCopied] = useState<boolean>(false);
@@ -47,7 +44,7 @@ export function App() {
 
     if (!prefersReduced) {
       lenis = new Lenis({
-        duration: 1.05,
+        duration: 1.0,
         easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
         smoothWheel: true,
       });
@@ -67,13 +64,13 @@ export function App() {
       setScrollProgress(progress);
 
       if (maxScroll > 0 && window.scrollY >= maxScroll - 40) {
-        setActiveSlice('handshake');
+        setActiveSlice('contact');
         return;
       }
 
       const activationOffset = 140;
-      let current: string = SLICE_IDS[0];
-      for (const id of SLICE_IDS) {
+      let current: SectionId = SECTION_IDS[0];
+      for (const id of SECTION_IDS) {
         const el = document.getElementById(id);
         if (el && el.getBoundingClientRect().top <= activationOffset) {
           current = id;
@@ -89,24 +86,24 @@ export function App() {
       if (prefersReduced) return;
 
       gsap.from('.hero-stagger', {
-        y: 28,
+        y: 18,
         opacity: 0,
-        duration: 0.85,
-        stagger: 0.08,
-        ease: 'power3.out',
-        clearProps: 'transform',
+        duration: 0.55,
+        stagger: 0.06,
+        ease: 'power2.out',
+        clearProps: 'transform,opacity',
       });
 
       gsap.utils.toArray<HTMLElement>('.reveal-slice').forEach((el) => {
         gsap.from(el, {
-          y: 34,
+          y: 18,
           opacity: 0,
-          duration: 0.75,
-          ease: 'power3.out',
-          clearProps: 'transform',
+          duration: 0.55,
+          ease: 'power2.out',
+          clearProps: 'transform,opacity',
           scrollTrigger: {
             trigger: el,
-            start: 'top 86%',
+            start: 'top 92%',
             once: true,
           },
         });
@@ -122,11 +119,11 @@ export function App() {
     };
   }, []);
 
-  const handleJumpTo = useCallback((id: string) => {
+  const handleJumpTo = useCallback((id: SectionId) => {
     const target = document.getElementById(id);
     if (!target) return;
     if (lenisRef.current) {
-      lenisRef.current.scrollTo(target, { offset: id === 'signal' ? 0 : -56 });
+      lenisRef.current.scrollTo(target, { offset: id === 'overview' ? 0 : -64 });
     } else {
       target.scrollIntoView({ behavior: 'smooth' });
     }
@@ -143,25 +140,21 @@ export function App() {
   }, []);
 
   return (
-    <div ref={rootRef} className="relative min-h-screen bg-[#050706] text-[#ECF5EE]">
-      <CustomCursor />
+    <div ref={rootRef} className="relative min-h-screen bg-obsidian text-ink-light">
+      <TelemetryRibbon
+        locale={locale}
+        onToggleLocale={setLocale}
+        activeSlice={activeSlice}
+        scrollProgress={scrollProgress}
+        emailCopied={emailCopied}
+        onCopyEmail={handleCopyEmail}
+        onJumpTo={handleJumpTo}
+      />
 
       <main>
         <HeroSlice locale={locale} onJumpTo={handleJumpTo} />
-
-        {/* PRIMARY FREEZING ROW: Starts anchored at Hero bottom, locks to top on scroll */}
-        <TelemetryRibbon
-          locale={locale}
-          onToggleLocale={setLocale}
-          activeSlice={activeSlice}
-          scrollProgress={scrollProgress}
-          emailCopied={emailCopied}
-          onCopyEmail={handleCopyEmail}
-          onJumpTo={handleJumpTo}
-        />
-
-        <FleetSlice locale={locale} onSelectProject={setSelectedProject} />
         <TrackSlice locale={locale} />
+        <FleetSlice locale={locale} onSelectProject={setSelectedProject} />
         <MatrixSlice locale={locale} onJumpTo={handleJumpTo} />
       </main>
 
